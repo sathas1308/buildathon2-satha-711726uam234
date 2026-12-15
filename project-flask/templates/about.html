@@ -1,10 +1,36 @@
+ 
 {% extends "base.html" %}
 
-{% block title %}About{% endblock %}
+{% block title %}About Us{% endblock %}
 
 {% block content %}
-  <h1>About</h1>
-  <!-- TODO: write about your project and yourself -->
-  <p>This website was made by <strong>Your Name</strong> at Buildathon 2.</p>
-  <p><a href="{{ url_for('home') }}">← Back home</a></p>
+<div class="card">
+    <h1>About Our Project</h1>
+
+    <p>
+        Welcome to our website! This project was developed
+        as part of <strong>Buildathon 2</strong>.
+    </p>
+
+    <p>
+        Our goal is to create a simple, user-friendly,
+        and responsive web application using Python,
+        Flask, HTML, and CSS.
+    </p>
+
+    <h2>About the Developer</h2>
+
+    <p>
+        This website was created by
+        <strong>Your Name</strong>.
+        I developed this project to improve my
+        web development and programming skills.
+    </p>
+
+    <p>
+        Thank you for visiting our website!
+    </p>
+
+    <a href="{{ url_for('home') }}">← Back Home</a>
+</div>
 {% endblock %}
