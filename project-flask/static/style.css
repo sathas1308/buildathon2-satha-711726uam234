@@ -1,44 +1,85 @@
-/* TODO: make it yours: change the colours, fonts and sizes */
+
+/* Modern website styling */
 
 body {
-  font-family: system-ui, sans-serif;
-  background: #f2f4f8;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #eef2ff;
   margin: 0;
+  color: #1e293b;
 }
 
+/* Navigation bar */
 nav {
   display: flex;
-  gap: 20px;
+  gap: 25px;
   align-items: center;
-  background: #1f2a44;
+  background: #312e81;
   color: white;
-  padding: 14px 24px;
+  padding: 18px 30px;
 }
 
-nav a { color: #b9c7ff; text-decoration: none; }
-nav a:hover { color: white; }
+nav a {
+  color: #c7d2fe;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+  transition: color 0.3s;
+}
 
+nav a:hover {
+  color: #ffffff;
+}
+
+/* Card design */
 .card {
   max-width: 640px;
-  margin: 32px auto;
-  background: white;
-  padding: 28px;
-  border-radius: 12px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  margin: 40px auto;
+  background: #ffffff;
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(49, 46, 129, 0.12);
 }
 
-input, select, textarea, button {
-  font-size: 16px;
-  padding: 10px 14px;
-  border-radius: 8px;
-  border: 1px solid #c9ced6;
-}
-
+/* Form elements */
+input,
+select,
+textarea,
 button {
-  background: #2f6fed;
+  font-family: inherit;
+  font-size: 16px;
+  padding: 12px 15px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  box-sizing: border-box;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  margin-bottom: 15px;
+  background: #f8fafc;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 5px rgba(99, 102, 241, 0.3);
+}
+
+/* Button styling */
+button {
+  background: #4f46e5;
   color: white;
   border: none;
+  font-weight: 600;
   cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
 }
 
-button:hover { background: #2458c4; }
+button:hover {
+  background: #3730a3;
+  transform: translateY(-2px);
+}
