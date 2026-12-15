@@ -1,1 +1,49 @@
-flask
+
+from flask import Flask, render_template, request, redirect, url_for, flash
+
+app = Flask(__name__)
+app.secret_key = "buildathon-secret-key"
+
+# Store items
+items = []
+
+# Home page
+@app.route("/")
+def home():
+    return render_template("index.html", items=items)
+
+# Add item
+@app.route("/add", methods=["POST"])
+def add():
+    item = request.form.get("item", "").strip()
+
+    if item:
+        items.append(item)
+        flash("Item added successfully!")
+    else:
+        flash("Please enter an item.")
+
+    return redirect(url_for("home"))
+
+# Delete item
+@app.route("/delete/<int:item_id>", methods=["POST"])
+def delete(item_id):
+    if 0 <= item_id < len(items):
+        items.pop(item_id)
+        flash("Item deleted successfully!")
+
+    return redirect(url_for("home"))
+
+# About page
+@app.route("/about")
+def about():
+    return render_template("about.html")
+
+# Statistics page
+@app.route("/stats")
+def stats():
+    return render_template("stats.html", total_items=len(items))
+
+if __name__ == "__main__":
+    app.run(debug=True, port=8000)
+
